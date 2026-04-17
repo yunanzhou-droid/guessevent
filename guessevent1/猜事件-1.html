@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猜事件页面 Mockup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0efe8;display:flex;justify-content:center;padding:32px 16px;min-height:100vh}
+.phone{width:360px;background:#f0efe8;border-radius:28px;border:1px solid #d3d1c7;overflow:hidden;font-size:14px;color:#2c2c2a;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
+.status-bar{background:#e8e7e0;padding:10px 16px 6px;display:flex;justify-content:space-between;font-size:12px;color:#888780}
+.nav-bar{background:#fff;border-bottom:0.5px solid #d3d1c7;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.nav-title{font-size:17px;font-weight:500;color:#2c2c2a}
+.nav-right{font-size:13px;color:#185FA5}
+.tabs{background:#fff;display:flex;border-bottom:0.5px solid #d3d1c7;padding:0 16px}
+.tab{padding:10px 14px;font-size:13px;color:#888780;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tab.active{color:#2c2c2a;font-weight:500;border-bottom:2px solid #2c2c2a}
+.my-stats{background:#fff;margin:10px 12px 0;border-radius:12px;border:0.5px solid #d3d1c7;padding:12px 14px}
+.stats-row{display:flex;justify-content:space-between}
+.stat{text-align:center;flex:1}
+.stat-val{font-size:18px;font-weight:500;color:#2c2c2a}
+.stat-val.gold{color:#BA7517}
+.stat-lbl{font-size:11px;color:#888780;margin-top:2px}
+.stat-divider{width:0.5px;background:#d3d1c7;margin:4px 0}
+.participated{font-size:12px;color:#5f5e5a;margin-top:8px;padding-top:8px;border-top:0.5px solid #d3d1c7;display:flex;justify-content:space-between;align-items:center}
+.history-btn{font-size:12px;color:#185FA5;border:0.5px solid #85B7EB;border-radius:20px;padding:3px 10px}
+.cat-scroll{background:#fff;padding:8px 12px;display:flex;gap:8px;overflow-x:auto;border-bottom:0.5px solid #d3d1c7}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-pill{padding:5px 12px;border-radius:20px;font-size:12px;white-space:nowrap;border:0.5px solid #b4b2a9;color:#5f5e5a;background:#fff;cursor:pointer}
+.cat-pill.active{background:#E6F1FB;border-color:#85B7EB;color:#0C447C}
+.section-header{padding:10px 14px 4px;font-size:12px;color:#888780;font-weight:500}
+.event-card{background:#fff;margin:0 12px 10px;border-radius:12px;border:0.5px solid #d3d1c7;overflow:hidden}
+.card-head{padding:12px 14px 8px;display:flex;align-items:flex-start;gap:10px}
+.cat-badge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.cat-badge.macro{background:#E6F1FB;color:#0C447C}
+.cat-badge.earning{background:#EAF3DE;color:#27500A}
+.cat-badge.geo{background:#FAEEDA;color:#633806}
+.cat-badge.ipo{background:#EEEDFE;color:#3C3489}
+.card-title{font-size:14px;font-weight:500;color:#2c2c2a;line-height:1.4;flex:1}
+.card-meta{padding:0 14px 10px;display:flex;align-items:center;gap:8px}
+.deadline{font-size:12px;color:#888780}
+.pool{font-size:12px;color:#BA7517;font-weight:500}
+.dot{width:3px;height:3px;border-radius:50%;background:#b4b2a9}
+.options-row{padding:0 14px 12px;display:flex;flex-direction:column;gap:6px}
+.option-bar{position:relative;border-radius:6px;overflow:hidden;height:30px;background:#f1efe8}
+.option-fill{position:absolute;top:0;left:0;height:100%;border-radius:6px}
+.fill-yes{background:#E6F1FB}
+.fill-no{background:#FCEBEB}
+.fill-a{background:#EAF3DE}
+.fill-b{background:#FAEEDA}
+.fill-c{background:#EEEDFE}
+.option-label{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;color:#5f5e5a}
+.option-pct{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:500;color:#2c2c2a}
+.card-footer{border-top:0.5px solid #d3d1c7;padding:8px 14px;display:flex;gap:8px}
+.bet-btn{flex:1;text-align:center;padding:8px 0;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:0.5px solid #b4b2a9}
+.bet-btn.primary{background:#0C447C;color:#E6F1FB;border-color:#0C447C}
+.bet-btn.secondary{background:#f1efe8;color:#2c2c2a}
+.ended-badge{font-size:11px;color:#888780;background:#f1efe8;border-radius:4px;padding:2px 6px}
+.broadcast-card{background:#f1efe8;margin:0 12px 10px;border-radius:12px;border:0.5px solid #d3d1c7;padding:12px 14px}
+.broadcast-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.broadcast-dot{width:6px;height:6px;border-radius:50%;background:#E24B4A;flex-shrink:0}
+.broadcast-title{font-size:13px;font-weight:500;color:#2c2c2a}
+.broadcast-body{font-size:12px;color:#5f5e5a;line-height:1.5}
+.broadcast-link{font-size:12px;color:#185FA5;margin-top:4px}
+.bottom-nav{background:#fff;border-top:0.5px solid #d3d1c7;display:flex;padding:8px 0 14px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav-icon{width:22px;height:22px;background:#b4b2a9;border-radius:4px}
+.nav-icon.active{background:#0C447C}
+.nav-lbl{font-size:10px;color:#888780}
+.nav-lbl.active{color:#0C447C}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●● WiFi ▌</span></div>
+
+  <div class="nav-bar">
+    <span class="nav-title">预测市场</span>
+    <span class="nav-right">活动规则</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab">猜涨跌</div>
+    <div class="tab active">猜事件</div>
+  </div>
+
+  <div style="background:#f0efe8;overflow-y:auto;max-height:820px">
+
+    <div class="my-stats">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-val gold">23,480</div>
+          <div class="stat-lbl">累计赢得</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-val">61%</div>
+          <div class="stat-lbl">我的胜率</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-val">去兑换 ›</div>
+          <div class="stat-lbl">我的道具</div>
+        </div>
+      </div>
+      <div class="participated">
+        <span>已参与 <span style="color:#185FA5">14</span> 次预测</span>
+        <div class="history-btn">历史战绩 ⓘ</div>
+      </div>
+    </div>
+
+    <div class="cat-scroll">
+      <div class="cat-pill active">全部</div>
+      <div class="cat-pill">📊 财报季</div>
+      <div class="cat-pill">🚀 新股上市</div>
+      <div class="cat-pill">🏦 央行宏观</div>
+      <div class="cat-pill">🌍 地缘政治</div>
+      <div class="cat-pill">💡 科技事件</div>
+      <div class="cat-pill">📈 标的走势</div>
+      <div class="cat-pill">🏆 涨幅擂台</div>
+    </div>
+
+    <div class="section-header">进行中 · 3 个话题</div>
+
+    <div class="event-card">
+      <div class="card-head">
+        <span class="cat-badge macro">央行宏观</span>
+        <span class="card-title">美联储 6 月议息会议降息幅度？</span>
+      </div>
+      <div class="card-meta">
+        <span class="deadline">揭晓 6.12</span>
+        <div class="dot"></div>
+        <span class="pool">奖池 12,400 币</span>
+      </div>
+      <div class="options-row">
+        <div class="option-bar">
+          <div class="option-fill fill-a" style="width:55%"></div>
+          <span class="option-label">降息 25bp</span>
+          <span class="option-pct">55%</span>
+        </div>
+        <div class="option-bar">
+          <div class="option-fill fill-b" style="width:30%"></div>
+          <span class="option-label">维持不变</span>
+          <span class="option-pct">30%</span>
+        </div>
+        <div class="option-bar">
+          <div class="option-fill fill-c" style="width:15%"></div>
+          <span class="option-label">降息 50bp+</span>
+          <span class="option-pct">15%</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="bet-btn primary">参与预测</div>
+        <div class="bet-btn secondary">查看详情</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="card-head">
+        <span class="cat-badge earning">财报季</span>
+        <span class="card-title">英伟达 Q2 营收能否超预期？</span>
+      </div>
+      <div class="card-meta">
+        <span class="deadline">揭晓 5.28</span>
+        <div class="dot"></div>
+        <span class="pool">奖池 8,750 币</span>
+      </div>
+      <div class="options-row">
+        <div class="option-bar">
+          <div class="option-fill fill-yes" style="width:68%"></div>
+          <span class="option-label">超预期</span>
+          <span class="option-pct">68%</span>
+        </div>
+        <div class="option-bar">
+          <div class="option-fill fill-no" style="width:32%"></div>
+          <span class="option-label">未超预期</span>
+          <span class="option-pct">32%</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="bet-btn primary">参与预测</div>
+        <div class="bet-btn secondary">查看详情</div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="card-head">
+        <span class="cat-badge ipo">新股上市</span>
+        <span class="card-title">Circle 上市首日收涨还是收跌？</span>
+      </div>
+      <div class="card-meta">
+        <span class="deadline">揭晓 5.01</span>
+        <div class="dot"></div>
+        <span class="pool">奖池 6,103 币</span>
+      </div>
+      <div class="options-row">
+        <div class="option-bar">
+          <div class="option-fill fill-yes" style="width:49%"></div>
+          <span class="option-label">收涨</span>
+          <span class="option-pct">49%</span>
+        </div>
+        <div class="option-bar">
+          <div class="option-fill fill-no" style="width:51%"></div>
+          <span class="option-label">收跌</span>
+          <span class="option-pct">51%</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="bet-btn primary">参与预测</div>
+        <div class="bet-btn secondary">查看详情</div>
+      </div>
+    </div>
+
+    <div class="section-header">桥叔播报</div>
+
+    <div class="broadcast-card">
+      <div class="broadcast-head">
+        <div class="broadcast-dot"></div>
+        <span class="broadcast-title">4 月预测市场月度盘点</span>
+      </div>
+      <div class="broadcast-body">本月共开放 11 个话题，参与用户 2,340 人。胜率最高话题：关税谈判（76% 猜中），奖池最大话题：黄金价格区间（42,000 币）……</div>
+      <div class="broadcast-link">查看完整分析帖 ›</div>
+    </div>
+
+    <div class="section-header">已结束 · 可查看结果</div>
+
+    <div class="event-card" style="opacity:0.7">
+      <div class="card-head">
+        <span class="cat-badge geo">地缘政治</span>
+        <span class="card-title">关税谈判月底前能否达成框架协议？</span>
+      </div>
+      <div class="card-meta">
+        <span class="deadline">已揭晓 4.30</span>
+        <div class="dot"></div>
+        <span style="font-size:12px;color:#1D9E75;font-weight:500">答案：达成 ✓</span>
+        <div class="dot"></div>
+        <span class="ended-badge">已结算</span>
+      </div>
+      <div class="options-row">
+        <div class="option-bar">
+          <div class="option-fill fill-yes" style="width:76%"></div>
+          <span class="option-label">达成协议</span>
+          <span class="option-pct">76%</span>
+        </div>
+        <div class="option-bar">
+          <div class="option-fill fill-no" style="width:24%"></div>
+          <span class="option-label">未达成</span>
+          <span class="option-pct">24%</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <div class="bet-btn secondary" style="flex:1">查看结算详情</div>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon"></div><div class="nav-lbl">行情</div></div>
+    <div class="nav-item"><div class="nav-icon"></div><div class="nav-lbl">社区</div></div>
+    <div class="nav-item"><div class="nav-icon active"></div><div class="nav-lbl active">预测</div></div>
+    <div class="nav-item"><div class="nav-icon"></div><div class="nav-lbl">自选</div></div>
+    <div class="nav-item"><div class="nav-icon"></div><div class="nav-lbl">我的</div></div>
+  </div>
+</div>
+</body>
+</html>
