@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猜事件详情页 Mockup</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0efe8;display:flex;justify-content:center;padding:32px 16px;min-height:100vh}
+.phone{width:360px;background:#f0efe8;border-radius:28px;border:1px solid #d3d1c7;overflow:hidden;font-size:14px;color:#2c2c2a;box-shadow:0 4px 24px rgba(0,0,0,0.08)}
+.status-bar{background:#e8e7e0;padding:10px 16px 6px;display:flex;justify-content:space-between;font-size:12px;color:#888780}
+.nav-bar{background:#fff;border-bottom:0.5px solid #d3d1c7;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.nav-back{font-size:18px;color:#888780;cursor:pointer}
+.nav-title{font-size:16px;font-weight:500;flex:1}
+.share-btn{font-size:13px;color:#185FA5}
+.scroll-area{background:#f0efe8;overflow-y:auto;max-height:860px}
+.section{background:#fff;margin-bottom:8px;padding:14px 16px}
+.cat-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;margin-bottom:8px}
+.cat-macro{background:#E6F1FB;color:#0C447C}
+.event-title{font-size:17px;font-weight:500;line-height:1.4;margin-bottom:8px;color:#2c2c2a}
+.meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meta-item{font-size:12px;color:#888780;display:flex;align-items:center;gap:3px}
+.meta-val{color:#5f5e5a;font-weight:500}
+.countdown{display:inline-flex;align-items:center;gap:4px;font-size:12px;background:#FAEEDA;color:#633806;border-radius:6px;padding:3px 8px;font-weight:500}
+.pool-highlight{font-size:22px;font-weight:500;color:#BA7517;margin:10px 0 2px}
+.pool-sub{font-size:12px;color:#888780}
+.odds-section{padding:14px 16px;background:#fff;margin-bottom:8px}
+.odds-title{font-size:13px;font-weight:500;color:#5f5e5a;margin-bottom:10px}
+.option-row{margin-bottom:8px}
+.option-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.option-name{font-size:13px;color:#2c2c2a}
+.option-stats{display:flex;gap:8px;align-items:center}
+.option-pct{font-size:13px;font-weight:500;color:#2c2c2a}
+.option-odds{font-size:11px;color:#888780}
+.bar-track{height:8px;background:#f1efe8;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.fill-a{background:#378ADD}
+.fill-b{background:#888780}
+.fill-c{background:#7F77DD}
+.ppl{font-size:11px;color:#888780;margin-top:2px;text-align:right}
+.divider{height:0.5px;background:#d3d1c7;margin:12px 0}
+.bet-section{padding:14px 16px;background:#fff;margin-bottom:8px}
+.bet-title{font-size:13px;font-weight:500;color:#5f5e5a;margin-bottom:10px}
+.option-select-row{display:flex;gap:8px;margin-bottom:12px}
+.opt-btn{flex:1;padding:9px 6px;border-radius:8px;font-size:13px;text-align:center;cursor:pointer;border:0.5px solid #b4b2a9;color:#5f5e5a;background:#f1efe8}
+.opt-btn.selected{border:1.5px solid #185FA5;color:#0C447C;background:#E6F1FB;font-weight:500}
+.amount-label{font-size:12px;color:#5f5e5a;margin-bottom:6px}
+.amount-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.amount-input{flex:1;border:0.5px solid #b4b2a9;border-radius:8px;padding:9px 12px;font-size:15px;font-weight:500;background:#f1efe8;color:#2c2c2a;text-align:right;outline:none}
+.amount-input:focus{border-color:#185FA5}
+.amount-unit{font-size:13px;color:#888780}
+.quick-amounts{display:flex;gap:6px;margin-bottom:12px}
+.quick-btn{flex:1;padding:6px 4px;border-radius:6px;font-size:12px;text-align:center;border:0.5px solid #b4b2a9;color:#5f5e5a;background:#f1efe8;cursor:pointer}
+.quick-btn:hover{background:#E6F1FB;border-color:#85B7EB;color:#0C447C}
+.est-row{background:#f1efe8;border-radius:8px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.est-label{font-size:12px;color:#5f5e5a}
+.est-val{font-size:13px;font-weight:500;color:#1D9E75}
+.confirm-btn{width:100%;padding:13px 0;border-radius:10px;background:#0C447C;color:#E6F1FB;font-size:15px;font-weight:500;text-align:center;cursor:pointer;border:none}
+.note{font-size:11px;color:#888780;text-align:center;margin-top:6px}
+.analysis-section{padding:14px 16px;background:#fff;margin-bottom:8px}
+.analysis-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.author-dot{width:28px;height:28px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#0C447C;flex-shrink:0}
+.author-info{flex:1}
+.author-name{font-size:13px;font-weight:500;color:#2c2c2a}
+.author-sub{font-size:11px;color:#888780}
+.analysis-body{font-size:13px;color:#5f5e5a;line-height:1.6}
+.analysis-more{font-size:12px;color:#185FA5;margin-top:6px}
+.comment-section{padding:14px 16px;background:#fff;margin-bottom:8px}
+.comment-hd{font-size:13px;font-weight:500;color:#5f5e5a;margin-bottom:10px}
+.comment-item{display:flex;gap:8px;margin-bottom:12px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#f1efe8;border:0.5px solid #d3d1c7;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#888780}
+.comment-body{flex:1}
+.comment-name{font-size:12px;font-weight:500;margin-bottom:2px;color:#2c2c2a}
+.comment-text{font-size:13px;color:#5f5e5a;line-height:1.5}
+.comment-meta{font-size:11px;color:#888780;margin-top:3px;display:flex;gap:10px}
+.comment-input-row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.comment-input{flex:1;border:0.5px solid #b4b2a9;border-radius:20px;padding:8px 12px;font-size:13px;background:#f1efe8;color:#2c2c2a;outline:none}
+.send-btn{font-size:13px;color:#185FA5;padding:6px 10px;cursor:pointer}
+.bottom-safe{height:16px;background:#fff}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●● WiFi ▌</span></div>
+
+  <div class="nav-bar">
+    <span class="nav-back">‹</span>
+    <span class="nav-title">话题详情</span>
+    <span class="share-btn">分享</span>
+  </div>
+
+  <div class="scroll-area">
+
+    <div class="section">
+      <span class="cat-badge cat-macro">央行宏观</span>
+      <div class="event-title">美联储 6 月议息会议降息幅度？</div>
+      <div class="meta-row">
+        <div class="countdown">⏱ 揭晓倒计时 26 天</div>
+        <div class="meta-item">揭晓 <span class="meta-val">6.12</span></div>
+        <div class="meta-item">已参与 <span class="meta-val">487 人</span></div>
+      </div>
+      <div class="pool-highlight">12,400 任务币</div>
+      <div class="pool-sub">当前奖池 · 实时更新</div>
+    </div>
+
+    <div class="odds-section">
+      <div class="odds-title">当前赔率分布</div>
+
+      <div class="option-row">
+        <div class="option-head">
+          <span class="option-name">降息 25bp</span>
+          <div class="option-stats">
+            <span class="option-pct">55%</span>
+            <span class="option-odds">赔率 1.67x</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-a" style="width:55%"></div></div>
+        <div class="ppl">268 人下注 · 6,820 币</div>
+      </div>
+
+      <div class="option-row">
+        <div class="option-head">
+          <span class="option-name">维持不变</span>
+          <div class="option-stats">
+            <span class="option-pct">30%</span>
+            <span class="option-odds">赔率 3.07x</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-b" style="width:30%"></div></div>
+        <div class="ppl">146 人下注 · 3,720 币</div>
+      </div>
+
+      <div class="option-row">
+        <div class="option-head">
+          <span class="option-name">降息 50bp+</span>
+          <div class="option-stats">
+            <span class="option-pct">15%</span>
+            <span class="option-odds">赔率 6.14x</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-c" style="width:15%"></div></div>
+        <div class="ppl">73 人下注 · 1,860 币</div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:11px;color:#888780">赔率 = 总奖池 ÷ 该选项下注额，实时变动，下注截止后锁定</div>
+    </div>
+
+    <div class="bet-section">
+      <div class="bet-title">选择你的预测</div>
+
+      <div class="option-select-row">
+        <div class="opt-btn selected" onclick="selectOpt(this,1.67)">降息 25bp</div>
+        <div class="opt-btn" onclick="selectOpt(this,3.07)">维持不变</div>
+        <div class="opt-btn" onclick="selectOpt(this,6.14)">降息 50bp+</div>
+      </div>
+
+      <div class="amount-label">下注金额</div>
+      <div class="amount-row">
+        <input class="amount-input" type="number" value="200" min="50" max="5000" id="betInput" oninput="calcEst()">
+        <span class="amount-unit">任务币</span>
+      </div>
+
+      <div class="quick-amounts">
+        <div class="quick-btn" onclick="setAmt(50)">50</div>
+        <div class="quick-btn" onclick="setAmt(100)">100</div>
+        <div class="quick-btn" onclick="setAmt(200)">200</div>
+        <div class="quick-btn" onclick="setAmt(500)">500</div>
+        <div class="quick-btn" onclick="setAmt(1000)">1000</div>
+      </div>
+
+      <div class="est-row">
+        <div>
+          <div class="est-label">预计获得（若猜中）</div>
+          <div style="font-size:11px;color:#888780;margin-top:2px">基于当前赔率估算，实际以结算时为准</div>
+        </div>
+        <div class="est-val" id="estVal">≈ 334 币</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#888780;margin-bottom:12px">
+        <span>当前持有 <span style="color:#2c2c2a;font-weight:500">2,539 币</span></span>
+        <span>下注上限 <span style="color:#2c2c2a;font-weight:500">5,000 币</span></span>
+      </div>
+
+      <div class="confirm-btn" id="confirmBtn">确认下注 200 任务币</div>
+      <div class="note">下注后不可撤回 · 每题限参与一次 · 结果揭晓后自动结算</div>
+    </div>
+
+    <div class="analysis-section">
+      <div class="analysis-head">
+        <div class="author-dot">桥</div>
+        <div class="author-info">
+          <div class="author-name">带货整活的桥叔</div>
+          <div class="author-sub">背景分析 · 4月25日</div>
+        </div>
+      </div>
+      <div class="analysis-body">本次会议是美联储年内第二次议息，CME FedWatch 工具显示市场对 6 月降息 25bp 的预期约为 58%，对维持不变的预期约为 33%。近期 PCE 数据略超预期，多位委员发言偏鸽，但鲍威尔最新表态仍强调"需更多数据支撑"……</div>
+      <div class="analysis-more">阅读完整分析 ›</div>
+    </div>
+
+    <div class="comment-section">
+      <div class="comment-hd">讨论区 · 24 条</div>
+
+      <div class="comment-item">
+        <div class="avatar">小</div>
+        <div class="comment-body">
+          <div class="comment-name">小韭菜进化中</div>
+          <div class="comment-text">CME 数据很清楚了，降 25bp 就是最有可能的，但奖池太多人堆在这个选项赔率拉低了，我选维持不变搏一下高倍。</div>
+          <div class="comment-meta"><span>2小时前</span><span>👍 14</span></div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="avatar">M</div>
+        <div class="comment-body">
+          <div class="comment-name">MacroHunter</div>
+          <div class="comment-text">上周非农数据比预期强很多，通胀压力还没消，维持不变概率被低估了，感觉市场共识会在 5 月底有个修正。</div>
+          <div class="comment-meta"><span>5小时前</span><span>👍 9</span></div>
+        </div>
+      </div>
+
+      <div class="comment-input-row">
+        <input class="comment-input" type="text" placeholder="说说你的看法…">
+        <span class="send-btn">发送</span>
+      </div>
+    </div>
+
+    <div class="bottom-safe"></div>
+  </div>
+</div>
+
+<script>
+var currentOdds = 1.67;
+function selectOpt(el, odds) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  currentOdds = odds;
+  calcEst();
+}
+function setAmt(v) {
+  document.getElementById('betInput').value = v;
+  calcEst();
+}
+function calcEst() {
+  var v = parseInt(document.getElementById('betInput').value) || 0;
+  var est = Math.round(v * currentOdds);
+  document.getElementById('estVal').textContent = '≈ ' + est.toLocaleString() + ' 币';
+  document.getElementById('confirmBtn').textContent = '确认下注 ' + v.toLocaleString() + ' 任务币';
+}
+calcEst();
+</script>
+</body>
+</html>
